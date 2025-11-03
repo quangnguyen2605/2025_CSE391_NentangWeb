@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneStore - Cửa hàng điện thoại trực tuyến</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>📱 PhoneStore</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Trang chủ</a></li>
+                    <li><a href="#products">Sản phẩm</a></li>
+                    <li><a href="#about">Giới thiệu</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" onclick="toggleCart()">
+                <span>🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Điện thoại chính hãng giá tốt nhất</h2>
+            <p>Khuyến mãi lên đến 30% - Giao hàng miễn phí toàn quốc</p>
+            <a href="#products" class="btn">Mua ngay</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterProducts('all')">Tất cả</button>
+                <button class="filter-btn" onclick="filterProducts('iphone')">iPhone</button>
+                <button class="filter-btn" onclick="filterProducts('samsung')">Samsung</button>
+                <button class="filter-btn" onclick="filterProducts('xiaomi')">Xiaomi</button>
+                <button class="filter-btn" onclick="filterProducts('oppo')">Oppo</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Tại sao chọn PhoneStore?</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Chính hãng 100%</h3>
+                    <p>Cam kết sản phẩm chính hãng, bảo hành đầy đủ</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Giao hàng nhanh</h3>
+                    <p>Miễn phí vận chuyển toàn quốc cho đơn hàng trên 5 triệu</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Thanh toán linh hoạt</h3>
+                    <p>Hỗ trợ trả góp 0% lãi suất, thanh toán đa dạng</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Bảo hành tận tâm</h3>
+                    <p>Bảo hành 12 tháng, đổi mới trong 30 ngày</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Liên hệ với chúng tôi</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Địa chỉ</h3>
+                    <p>123 Đường ABC, Quận 1, TP.HCM</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Hotline</h3>
+                    <p>1900-xxxx</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Email</h3>
+                    <p>contact@phonestore.vn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Giỏ hàng</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Giỏ hàng trống</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng cộng:</span>
+                <span id="cartTotal">0đ</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Thanh toán</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PhoneStore. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
